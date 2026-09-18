@@ -8,7 +8,6 @@ from typing import TypeAlias
 
 import msgpack
 from eprint import eprint
-from globalverbose import gvd
 
 MessagePackType: TypeAlias = (
     None
@@ -37,7 +36,6 @@ def unmp(
     verbose: bool = False,
 ) -> Iterator[MessagePackType]:
     if verbose:
-        gvd.enable()
         eprint(
             f"{valid_types=}",
             f"{buffer_size=}",
@@ -61,7 +59,7 @@ def unmp(
 
     found_type: type = type(None)
     for chunk in iter(lambda: file_handle.read(buffer_size), b""):
-        if gvd:
+        if verbose:
             eprint(
                 f"{valid_types=}",
                 f"{valid_dict_key_type=}",
@@ -94,7 +92,7 @@ def unmp(
                                         f"dict value: {_v} is of type {type(_v)} but must be of type {valid_dict_value_type}"
                                     )
                 index += 1
-                if gvd:
+                if verbose:
                     eprint(f"{index=}", f"{value=}")
                 if skip is not None:
                     if index <= skip:
